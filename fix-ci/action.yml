@@ -58,7 +58,7 @@ inputs:
     default: 'false'
   memory-bucket:
     description: >
-      S3 bucket holding the repository's auto-memory store. Empty skips the store, and the agent starts from nothing.
+      S3 bucket holding the repository's auto-memory store, optionally followed by a key prefix (`bucket/path`). Empty skips the store, and the agent starts from nothing.
     required: false
     default: ''
   memory-role:
@@ -105,7 +105,7 @@ runs:
     - name: Restore Claude Code memory
       id: memory
       if: steps.budget.outputs.attempted == 'true' && inputs.memory-bucket != ''
-      uses: CVector-Energy/claude-code-memory@bf38ca47d9efdb164f9347c9e30fc4a43e5cab9a # v0.2.0
+      uses: CVector-Energy/claude-code-memory@4a18445b3c7715d4e289f58c2d1d314e179a13fb # v0.3.0
       with:
         bucket: ${{ inputs.memory-bucket }}
         role-to-assume: ${{ inputs.memory-role }}
